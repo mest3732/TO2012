@@ -37,7 +37,7 @@ wss.on("connection",ws=>{
       const room=rooms.get(roomName)||{name:roomName,players:new Map()};
       if(room.players.size>=8){send(ws,{type:"error",message:"Комната заполнена (максимум 8 игроков)."});return}
       const id=Math.random().toString(36).slice(2,10);
-      const player={id,ws,name:clean(msg.name)||"Танк",x:0,z:0,rotation:0,turret:0,tank:0};
+      const player={id,ws,room:roomName,name:clean(msg.name)||"Танк",x:0,z:0,rotation:0,turret:0,tank:0};
       room.players.set(id,player);rooms.set(roomName,room);clients.set(ws,player);
       send(ws,{type:"joined",id,room:roomName});
       send(ws,roomSnapshot(room));
